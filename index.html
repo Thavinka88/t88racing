@@ -6,12 +6,12 @@
 <title>Thavinka De Silva | T88 Racing</title>
 <meta name="description" content="Thavinka De Silva – Speedstar Championship 2026 Senior class racer. Results, standings, photos and partnership details.">
 <meta property="og:title" content="Thavinka De Silva | T88 Racing">
-<meta property="og:description" content="Speedstar Championship 2026, P3 in the standings. Results, photos and partnership details.">
+<meta property="og:description" content="P3 of 20 in the Speedstar Championship 2026, with a personal best lap of 39.799. Results, photos and partnership details.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://thavinka88.github.io/t88racing/">
 <meta property="og:url" content="https://thavinka88.github.io/t88racing/">
-<meta property="og:image" content="https://thavinka88.github.io/t88racing/og-image.jpg">
+<meta property="og:image" content="https://thavinka88.github.io/t88racing/og-image.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ td::before{content:attr(data-label);color:var(--muted);font-size:12px;text-trans
 .tl div{position:relative;padding:0 0 22px 22px}
 .tl div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--hi)}
 .tl b{display:block}.tl span{color:var(--muted);font-size:14px}
-.about p{max-width:680px;margin:0 0 12px}
+.about p{max-width:680px;margin:0 0 12px}.aboutwrap{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}.aboutimg{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% 30%;border-radius:12px;border:1px solid var(--line)}@media(max-width:700px){.aboutwrap{grid-template-columns:1fr}.aboutimg{max-width:320px}}
 .vid{aspect-ratio:16/9;max-width:760px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.vid iframe{width:100%;height:100%;border:0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .ph{min-height:180px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1a2438,#0b2a6b);display:flex;align-items:flex-end;margin:0;cursor:zoom-in}
@@ -114,15 +114,15 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px soli
 </div></header>
 <main class="wrap">
   <section class="reveal"><h2 id="statsTitle">Season stats</h2><div class="stats" id="stats"></div></section>
-  <section id="about" class="reveal about" hidden><h2>About me</h2><div id="aboutText"></div></section>
-  <section id="quote" class="reveal" hidden><blockquote class="quote"><p id="quoteText"></p><cite id="quoteBy"></cite></blockquote></section>
+  <section id="about" class="reveal about" hidden><h2>About me</h2><div class="aboutwrap"><img class="aboutimg" src="images/R1/t/06.jpg" alt="Thavinka smiling in the paddock after Round 1" loading="lazy"><div id="aboutText"></div></div></section>
   <section id="results" class="reveal"><h2>Round-by-round results</h2><p class="recap" id="recap"></p>
     <div class="scroll"><table><thead><tr><th>Round</th><th>Date</th><th>Venue</th><th>Quali</th><th>Heat</th><th>Final</th><th>Points</th><th>Highlights</th></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="note">Heat and final shown as start → finish, with places gained or lost. Points: 25-20-16-14-12-10-8-6-4-2 for the final, plus 1 for pole.</p></section>
   <section id="standings" class="reveal"><h2>Championship standings</h2><div class="chart" id="chart"></div><div class="bars" id="bars"></div><button class="more" id="barsBtn" type="button"></button><p class="note" id="standNote"></p></section>
   <section id="videoSec" class="reveal" hidden><h2>Featured video</h2><div class="vid" id="vid"></div></section>
   <section id="gallery" class="reveal"><h2>Gallery</h2><div class="gallery" id="albums"></div><div id="albView" hidden></div></section>
-  <section id="partners" class="reveal"><h2>Partner with me for 2027</h2><p class="lbl">What I can offer today</p><div class="grid2" id="benefits"></div><p class="lbl">As support grows</p><div class="grid2 future" id="future"></div><p class="lbl">Sponsorship tiers</p><div class="grid3" id="tiers"></div><p class="note" style="margin:0 0 18px">Tiers are starting points, not fixed packages, and I’m happy to build a custom package. Contact me to discuss pricing and a package that suits your brand.</p><p class="lbl">Where the support goes</p><div class="grid2" id="invest"></div><p class="lbl">My audience</p><div class="grid2" id="audience"></div><p class="note" id="audNote"></p><div id="sponsors"></div><div id="kit"></div></section>
+  <section id="goals" class="reveal" hidden><h2>2027 goals</h2><div class="grid3" id="goalCards"></div></section>
+  <section id="partners" class="reveal"><h2>Partner with me for 2027</h2><div id="quote" hidden style="margin:0 0 26px"><blockquote class="quote"><p id="quoteText"></p><cite id="quoteBy"></cite></blockquote></div><p class="lbl">What I can offer today</p><div class="grid2" id="benefits"></div><p class="lbl">As support grows</p><div class="grid2 future" id="future"></div><p class="lbl">Sponsorship tiers</p><div class="grid3" id="tiers"></div><p class="note" style="margin:0 0 18px">Tiers are starting points, not fixed packages, and I’m happy to build a custom package. Contact me to discuss pricing and a package that suits your brand.</p><p class="lbl">Where the support goes</p><div class="grid2" id="invest"></div><p class="lbl">My audience</p><div class="grid2" id="audience"></div><p class="note" id="audNote"></p><div id="sponsors"></div><div id="kit"></div></section>
   <section id="contact" class="reveal"><h2>Get in touch</h2><p id="bio"></p><div id="links"></div><p class="note" id="contactNote"></p></section>
 </main>
 <div id="lb"><button id="lbp" aria-label="Previous">‹</button><img alt=""><button id="lbn" aria-label="Next">›</button><div id="lbc"></div></div>
@@ -154,7 +154,7 @@ const SITE = {
   ],   // paragraphs about you. Empty = section hidden
   video: "",            // a YouTube link to feature, e.g. "https://www.youtube.com/watch?v=XXXX". Empty = hidden
   mediaKit: "sponsorship-proposal.pdf",   // your sponsorship proposal PDF. Empty = a “Request my sponsorship proposal” email button is shown
-  audience: [{label:"Instagram followers", value:"98"}, {label:"YouTube subscribers", value:"145"}],
+  audience: [{label:"Instagram followers", value:"103"}, {label:"YouTube subscribers", value:"145"}],
   audienceNote: "My YouTube channel has featured gaming content to date. Racing content is planned as equipment allows.",
   benefits: [
     {title:"Helmet branding", text:"Your brand displayed on my race helmet at every round."},
@@ -177,6 +177,11 @@ const SITE = {
     {title:"Entry fees", text:"Per-race entry fees for every round of the season."},
     {title:"Racing equipment", text:"A race suit and other racing gear to carry partner branding."},
     {title:"Recording equipment", text:"An action camera such as a GoPro or DJI Osmo Action 5."}
+  ],
+  goals: [
+    {title:"Win the SWS Sprint Series", text:"My target for 2027 is to take the series title."},
+    {title:"Top 5 out of 40 drivers", text:"At a minimum, I aim to finish in the top five of a 40-driver field."},
+    {title:"More time on track", text:"More practice at Speedbay to turn pace into consistent results."}
   ],
   quote: {text:"You’re the reason or proof consistency pays off, no matter the circumstances", name:"Adeeb Gazzali", role:"Coach"},
   albums: [
@@ -345,6 +350,10 @@ const SITE = {
       "credit": "Photos by Thavinka and Speedbay.",
       "photos": [
         [
+          "07.jpg",
+          "Night lights at Speedbay Portcity"
+        ],
+        [
           "01.jpg",
           "Posing up with the kart that carried me Last to 4th"
         ],
@@ -359,10 +368,6 @@ const SITE = {
         [
           "06.jpg",
           "Ready in the kart"
-        ],
-        [
-          "07.jpg",
-          "Night lights at Speedbay Portcity"
         ],
         [
           "08.jpg",
@@ -487,6 +492,7 @@ function openAlb(i) {
   v.hidden = false; $("albums").hidden = true; $("gallery").scrollIntoView();
 }
 $("benefits").innerHTML = SITE.benefits.map(b => `<div class="card"><b>${esc(b.title)}</b>${esc(b.text)}</div>`).join("");
+if (SITE.goals && SITE.goals.length) { $("goals").hidden = false; $("goalCards").innerHTML = SITE.goals.map(g => `<div class="card"><b>${esc(g.title)}</b>${esc(g.text)}</div>`).join(""); }
 $("tiers").innerHTML = SITE.tiers.map(x => `<div class="card"><b>${esc(x.name)}</b><small>${esc(x.tag)}</small><ul>${x.items.map(i => "<li>" + esc(i) + "</li>").join("")}</ul></div>`).join("");
 $("invest").innerHTML = SITE.invest.map(x => `<div class="card"><b>${esc(x.title)}</b>${esc(x.text)}</div>`).join("");
 $("future").innerHTML = SITE.future.map(b => `<div class="card"><b>${esc(b.title)}</b>${esc(b.text)}</div>`).join("");
