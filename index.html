@@ -102,13 +102,15 @@ h3.sub{font-family:var(--head);font-style:italic;font-size:18px;letter-spacing:.
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}.card b{display:block;font-family:var(--head);font-style:italic;font-size:24px;color:var(--hi)}
 .cta{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;max-width:680px;margin-bottom:16px}
 footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.rr{cursor:pointer}.rr:hover td{background:rgba(79,141,255,.07)}.rdcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--hi);border-radius:10px;padding:16px;margin:14px 0}.rdhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.rdcard .stats{margin-bottom:12px}.rdcard .stat b{font-size:26px}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.rtabs button{font:inherit;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;cursor:pointer}.rtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 <script data-goatcounter="https://thavinka88.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<nav><div class="wrap"><b id="navName"></b><div><a href="#about">About</a><a href="#results">Results</a><a href="#standings">Standings</a><a href="#gallery">Gallery</a><a href="#partners">Partners</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b id="navName"></b><div><a href="#about">About</a><a href="#results">Results</a><a href="#standings">Standings</a><a href="#gallery">Gallery</a><a href="partner.html">Partners</a><a href="#contact">Contact</a></div></div></nav>
 <header class="hero"><div class="wrap">
   <div class="num" id="num"></div><div class="lbl">Final championship position</div>
   <h1 id="name"></h1><p class="tag" id="tagline"></p><div id="heroBtns"></div><div id="next"></div>
@@ -118,17 +120,18 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px soli
   <section id="about" class="reveal about" hidden><h2>About me</h2><div class="aboutwrap"><img class="aboutimg" src="images/R1/t/06.jpg" alt="Thavinka smiling in the paddock after Round 1" loading="lazy"><div id="aboutText"></div></div></section>
   <section id="results" class="reveal"><h2>Round-by-round results</h2><p class="recap" id="recap"></p>
     <div class="scroll"><table><thead><tr><th>Round</th><th>Date</th><th>Venue</th><th>Quali</th><th>Heat</th><th>Final</th><th>Points</th><th>Highlights</th></tr></thead><tbody id="rows"></tbody></table></div>
-    <p class="note">Heat and final shown as start → finish, with places gained or lost. Points: 25-20-16-14-12-10-8-6-4-2 for the final, plus 1 for pole.</p></section>
-  <section id="standings" class="reveal"><h2>Championship standings</h2><div class="chart" id="chart"></div><div class="bars" id="bars"></div><button class="more" id="barsBtn" type="button"></button><p class="note" id="standNote"></p></section>
+    <div id="rd" hidden></div>
+    <p class="note">Heat and final shown as start → finish, with places gained or lost. Points: 25-20-16-14-12-10-8-6-4-2 for the final, plus 1 for pole. Tap a completed round for its details.</p></section>
+  <section id="standings" class="reveal"><h2>Championship standings</h2><div class="chart" id="chart"></div><p class="lbl" style="margin:16px 0 10px">Standings after each round</p><div class="rtabs" id="rtabs"></div><div class="bars" id="bars"></div><button class="more" id="barsBtn" type="button"></button><p class="note" id="standNote"></p></section>
   <section id="videoSec" class="reveal" hidden><h2>Featured video</h2><div class="vid" id="vid"></div></section>
   <section id="gallery" class="reveal"><h2>Gallery</h2><div class="gallery" id="albums"></div><div id="albView" hidden></div></section>
   <section id="goals" class="reveal" hidden><h2>2027 goals</h2><div class="grid3" id="goalCards"></div></section>
-  <section id="partners" class="reveal"><h2>Partner with me for 2027</h2><div id="quote" hidden style="margin:0 0 26px"><blockquote class="quote"><p id="quoteText"></p><cite id="quoteBy"></cite></blockquote></div><p class="lbl">What I can offer today</p><div class="grid2" id="benefits"></div><p class="lbl">As support grows</p><div class="grid2 future" id="future"></div><p class="lbl">Sponsorship tiers</p><div class="grid3" id="tiers"></div><p class="note" style="margin:0 0 18px">Tiers are starting points, not fixed packages, and I’m happy to build a custom package. Contact me to discuss pricing and a package that suits your brand.</p><p class="lbl">Where the support goes</p><div class="grid2" id="invest"></div><p class="lbl">My audience</p><div class="grid2" id="audience"></div><p class="note" id="audNote"></p><div id="sponsors"></div><div id="kit"></div></section>
+  <section id="partners" class="reveal"><h2>Partner with me for 2027</h2><p style="max-width:680px;margin:0 0 16px">I’m looking for partners for the 2027 season. See what partners receive, the sponsorship tiers and where the support goes.</p><a class="btn" href="partner.html">View partnership details</a></section>
   <section id="contact" class="reveal"><h2>Get in touch</h2><p id="bio"></p><div id="links"></div><p class="note" id="contactNote"></p></section>
 </main>
 <div id="lb"><button id="lbp" aria-label="Previous">‹</button><img alt=""><button id="lbn" aria-label="Next">›</button><div id="lbc"></div></div>
 <a id="totop" href="#" aria-label="Back to top">↑</a>
-<div id="cta"><a class="btn" href="#partners">Partner with me</a></div>
+<div id="cta"><a class="btn" href="partner.html">Partner with me</a></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script>
@@ -150,41 +153,15 @@ const SITE = {
 
   about: [
     "I’m Thavinka De Silva, a 20-year-old karting driver from Colombo. I race in the Senior category of the Speedstar series at Speedbay Circuit, Port City, one of the entry points into Sri Lanka’s competitive karting pathway.",
-    "I started karting in 2024, then took a break from racing in 2025 to focus on my studies. I returned for the 2026 season, and since then I’ve taken nearly two and a half seconds off my best lap and climbed from 4th to 3rd in the standings, all with limited access to practice.",
+    "I started karting in 2024, then took a break from racing in 2025 to focus on my studies. I returned for the 2026 season, and since my first practice session at the track I’ve taken nearly two and a half seconds off my lap time. This season I climbed from 4th to 3rd in the standings, all with limited access to practice.",
     "I tend to make up places in the final, so improving my qualifying position is my next target for 2027."
   ],   // paragraphs about you. Empty = section hidden
   video: "",            // a YouTube link to feature, e.g. "https://www.youtube.com/watch?v=XXXX". Empty = hidden
-  mediaKit: "sponsorship-proposal.pdf",   // your sponsorship proposal PDF. Empty = a “Request my sponsorship proposal” email button is shown
-  audience: [{label:"Instagram followers", value:"103"}, {label:"YouTube subscribers", value:"145"}],
-  audienceNote: "My YouTube channel has featured gaming content to date. Racing content is planned as equipment allows.",
-  benefits: [
-    {title:"Helmet branding", text:"Your brand displayed on my race helmet at every round."},
-    {title:"Instagram content", text:"Dedicated posts featuring your brand on my racing Instagram, @t88_racing."},
-    {title:"Season reporting", text:"Post-round results updates and an end-of-season performance report."}
-  ],
-  future: [
-    {title:"Race suit branding", text:"Brand placement on my own race suit, once I have secured one."},
-    {title:"Onboard video content", text:"Onboard footage and race highlights on YouTube, once I can fund an action camera such as a GoPro or DJI Osmo Action 5."}
-  ],
-  sponsors: [],         // e.g. ["Brand A","Brand B"]. Empty = “become the first partner” message
-
-  tiers: [
-    {name:"Title Partner", tag:"Highest visibility", items:["Primary logo placement on helmet (visor strip or crown, the largest and most visible spot)","Branded t-shirt/cap worn at every race and training session","Named as “Racing with the support of [Brand]” in every social post and race recap","Dedicated post introducing the partnership, plus a season-end recap crediting them","One brand appearance or meet-and-greet per season"]},
-    {name:"Performance Partner", tag:"Strong visibility", items:["Secondary logo placement on helmet (side or back panel)","Logo on branded t-shirt worn on race day","Named mention in race recap posts each round"]},
-    {name:"Supporting Partner", tag:"Flexible support", items:["Small logo placement on helmet or cap","End-of-season shoutout and thank-you post","Ideal for covering a specific cost directly: one race weekend’s rental fees, a coaching session, or fuel for a round"]}
-  ],
-  invest: [
-    {title:"Practice track time", text:"More sessions at Speedbay to turn pace into results."},
-    {title:"Entry fees", text:"Per-race entry fees for every round of the season."},
-    {title:"Racing equipment", text:"A race suit and other racing gear to carry partner branding."},
-    {title:"Recording equipment", text:"An action camera such as a GoPro or DJI Osmo Action 5."}
-  ],
   goals: [
     {title:"Win the SWS Sprint Series", text:"My target for 2027 is to take the series title."},
     {title:"Top 5 out of 40 drivers", text:"At a minimum, I aim to finish in the top five of a 40-driver field."},
     {title:"More time on track", text:"More practice at Speedbay to turn pace into consistent results."}
   ],
-  quote: {text:"You’re the reason or proof consistency pays off, no matter the circumstances", name:"Adeeb Gazzali", role:"Coach"},
   albums: [
     {
       "round": "R1",
@@ -384,19 +361,20 @@ const SITE = {
   totalRounds: 6,
   // Fill in the next round when it is done (done:true). Positions are numbers.
   rounds: [
-    {round:"R1", date:"6 Feb 2026", venue:"Speedbay Portcity", done:true, quali:1, heatStart:1, heatFinish:1, finalStart:2, finalFinish:4, points:14, pole:true},
-    {round:"R2", date:"10 Apr 2026", venue:"Speedbay Portcity", done:true, quali:5, heatStart:5, heatFinish:8, finalStart:8, finalFinish:2, points:20},
-    {round:"R3", date:"26 Jun 2026", venue:"Speedbay Portcity", done:true, quali:10, heatStart:10, heatFinish:7, finalStart:7, finalFinish:6, points:10},
-    {round:"R4", date:"21 Aug 2026", venue:"Speedbay Portcity", done:true, quali:6, heatStart:6, heatFinish:5, finalStart:9, finalFinish:6, points:10},
-    {round:"R5", date:"2 Oct 2026", venue:"Speedbay Portcity", done:true, quali:9, heatStart:9, heatFinish:6, finalStart:6, finalFinish:4, points:14},
-    {round:"R6", date:"13 Nov 2026", venue:"Speedbay Portcity", done:true, quali:7, heatStart:7, heatFinish:11, finalStart:11, finalFinish:4, points:14}   // for an upcoming round: iso = date as YYYY-MM-DD (for the countdown), tentative:true while the date is unconfirmed
+    {round:"R1", lap:"40.040", date:"6 Feb 2026", venue:"Speedbay Portcity", done:true, quali:1, heatStart:1, heatFinish:1, finalStart:2, finalFinish:4, points:14, pole:true},
+    {round:"R2", lap:"40.395", date:"10 Apr 2026", venue:"Speedbay Portcity", done:true, quali:5, heatStart:5, heatFinish:8, finalStart:8, finalFinish:2, points:20},
+    {round:"R3", lap:"40.696", date:"26 Jun 2026", venue:"Speedbay Portcity", done:true, quali:10, heatStart:10, heatFinish:7, finalStart:7, finalFinish:6, points:10},
+    {round:"R4", lap:"40.782", date:"21 Aug 2026", venue:"Speedbay Portcity", done:true, quali:6, heatStart:6, heatFinish:5, finalStart:9, finalFinish:6, points:10},
+    {round:"R5", lap:"42.323", lapNote:"Rainy day, cold track", date:"2 Oct 2026", venue:"Speedbay Portcity", done:true, quali:9, heatStart:9, heatFinish:6, finalStart:6, finalFinish:4, points:14},
+    {round:"R6", lap:"39.799", date:"13 Nov 2026", venue:"Speedbay Portcity", done:true, quali:7, heatStart:7, heatFinish:11, finalStart:11, finalFinish:4, points:14}   // for an upcoming round: iso = date as YYYY-MM-DD (for the countdown), tentative:true while the date is unconfirmed
   ],
   poleBonus: 1,
   bestLap: "39.799", firstLap: "42.273",
+  standingsByRound: [{"round":"R1","totals":[25,20,16,15,12,10,8,6,4,2],"me":4},{"round":"R2","totals":[36,36,35,25,22,16,16,14,8,8,6,6,2],"me":3},{"round":"R3","totals":[56,52,45,36,25,25,24,19,18,16,10,8,6,6,2],"me":3},{"round":"R4","totals":[72,68,55,36,28,26,25,25,24,22,19,18,16,14,8,6,2,2],"me":3},{"round":"R5","totals":[92,72,69,52,44,36,30,28,28,25,25,19,18,16,12,8,6,2],"me":3},{"round":"R6","totals":[108,93,83,77,46,36,36,36,28,25,25,22,19,16,12,12,10,8,6,2],"me":3}],
   standings: [108,93,83,77,46,36,36,36,28,25,25,22,19,16,12,12,10,8,6,2],
   me: 3,
   timeline: [
-    {year:"2026", title:"Speedstar Championship, Senior class", text:"Climbed from 4th to 3rd in the standings and finished P3 of 20 after six rounds, with a podium, a pole position and nearly two and a half seconds taken off my best lap."},
+    {year:"2026", title:"Speedstar Championship, Senior class", text:"Climbed from 4th to 3rd in the standings and finished P3 of 20 after six rounds, with a podium, a pole position and nearly two and a half seconds taken off my lap time since my first practice session."},
     {year:"2025", title:"Break for studies", text:"Stepped back from racing to focus on my studies."},
     {year:"2024", title:"Started karting", text:"Began my karting journey."}
   ],
@@ -423,13 +401,13 @@ $("num").textContent = "P" + SITE.me; $("tagline").textContent = SITE.tagline;
 $("bio").textContent = SITE.bio;
 if (SITE.recap) $("recap").textContent = SITE.recap; else $("recap").hidden = true;
 $("contactNote").textContent = SITE.contactNote || "";
-if (SITE.quote && SITE.quote.text) { $("quote").hidden = false; $("quoteText").textContent = "“" + SITE.quote.text + "”"; $("quoteBy").textContent = "— " + SITE.quote.name + (SITE.quote.role ? ", " + SITE.quote.role : ""); } $("statsTitle").textContent = SITE.championship + " · " + SITE.className;
+$("statsTitle").textContent = SITE.championship + " · " + SITE.className;
 const last = done[done.length - 1];
 $("foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + (last ? " · Updated after " + last.round + " (" + last.date + ")" : "");
 if (SITE.hero) { const hd = document.querySelector(".hero"); hd.classList.add("img"); hd.style.setProperty("--hero", 'url("' + SITE.hero + '")'); }
 
 const ig = SITE.links.find(l => /instagram/i.test(l.label));
-$("heroBtns").innerHTML = '<a class="btn" href="#partners">Partner with me</a>' + (ig ? `<a class="btn alt" href="${esc(ig.url)}" target="_blank" rel="noopener">${icon("instagram")}Follow my journey</a>` : "");
+$("heroBtns").innerHTML = '<a class="btn" href="partner.html">Partner with me</a>' + (ig ? `<a class="btn alt" href="${esc(ig.url)}" target="_blank" rel="noopener">${icon("instagram")}Follow my journey</a>` : "");
 
 const nx = SITE.rounds.find(r => !r.done);
 let when = ""; if (nx) { const dd = Math.ceil((new Date(nx.iso || nx.date) - new Date()) / 86400000); if (!isNaN(dd)) when = dd > 0 ? " · " + dd + " day" + (dd === 1 ? "" : "s") + " to go" : dd === 0 ? " · Race day" : ""; }
@@ -439,7 +417,7 @@ if (!nx) $("next").innerHTML = `<div class="next"><div><span>${esc(SITE.champion
 const gain = sum(done.map(r => (r.heatStart - r.heatFinish) + (r.finalStart - r.finalFinish)));
 const fg = sum(done.map(r => r.finalStart - r.finalFinish)) / done.length;
 const stats = [
-  ["Championship", "P" + SITE.me + " of " + SITE.standings.length], ["Points", mine], ["Best lap (was " + SITE.firstLap + ")", SITE.bestLap], ["Podiums", done.filter(r => r.finalFinish <= 3).length],
+  ["Championship", "P" + SITE.me + " of " + SITE.standings.length], ["Points", mine], ["Best lap (first practice: " + SITE.firstLap + ")", SITE.bestLap], ["Podiums", done.filter(r => r.finalFinish <= 3).length],
   ["Best finish", "P" + Math.min(...done.map(r => r.finalFinish))],
   ["Avg finish", (sum(done.map(r => r.finalFinish)) / done.length).toFixed(1)], ["Poles", done.filter(r => r.quali === 1).length],
   ["Places gained per final", (fg > 0 ? "+" : "") + fg.toFixed(1)]
@@ -450,7 +428,7 @@ const delta = (s, f) => { const d = s - f; return d > 0 ? `<span class="up">▲$
 $("rows").innerHTML = SITE.rounds.map(r => {
   if (!r.done) return `<tr><td data-label="Round">${esc(r.round)}</td><td data-label="Date">${esc(r.date)}${r.tentative ? " (tentative)" : ""}</td><td data-label="Venue">${esc(r.venue)}</td><td colspan="5" class="dim">Upcoming</td></tr>`;
   const b = (r.quali === 1 ? '<span class="badge">Pole</span>' : "") + (r.heatFinish === 1 ? '<span class="badge">Heat win</span>' : "") + (r.finalFinish <= 3 ? '<span class="badge">Podium</span>' : "");
-  return `<tr><td data-label="Round">${esc(r.round)}</td><td data-label="Date">${esc(r.date)}</td><td data-label="Venue">${esc(r.venue)}</td><td data-label="Quali">P${r.quali}</td>
+  return `<tr class="rr" data-r="${SITE.rounds.indexOf(r)}" tabindex="0" title="Tap for round details"><td data-label="Round">${esc(r.round)}</td><td data-label="Date">${esc(r.date)}</td><td data-label="Venue">${esc(r.venue)}</td><td data-label="Quali">P${r.quali}</td>
   <td data-label="Heat">P${r.heatStart} → P${r.heatFinish}${delta(r.heatStart, r.heatFinish)}</td>
   <td data-label="Final" class="pos ${r.finalFinish <= 3 ? "p1" : ""}">P${r.finalStart} → P${r.finalFinish}${delta(r.finalStart, r.finalFinish)}</td>
   <td data-label="Points">${pf(r)}</td><td data-label="Highlights">${b || '<span class="dim">–</span>'}</td></tr>`;
@@ -464,14 +442,15 @@ $("chart").innerHTML = `<small>My points after each round</small><svg viewBox="0
   <polyline fill="none" stroke="var(--hi)" stroke-width="3" stroke-linejoin="round" points="${cum.map((v, i) => X(i) + "," + Y(v)).join(" ")}"/>
   ${cum.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="var(--bg)" stroke="var(--hi)" stroke-width="3"/><text x="${X(i)}" y="${Y(v) - 12}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${v}</text><text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(done[i].round)}</text>`).join("")}</svg>`;
 
-const max = Math.max(...SITE.standings);
-$("bars").innerHTML = SITE.standings.map((p, i) => `<div class="bar${i + 1 === SITE.me ? " me" : ""}${i >= 5 && i + 1 !== SITE.me ? " extra" : ""}"><span>P${i + 1}</span><i style="width:${(p / max * 100).toFixed(1)}%"></i><span>${p}</span></div>`).join("");
-if (SITE.standings.length <= 5) $("barsBtn").hidden = true;
-else {
-  const setBars = all => { $("bars").classList.toggle("all", all); $("barsBtn").textContent = all ? "Show top 5" : "Show all " + SITE.standings.length + " drivers"; };
-  setBars(false); $("barsBtn").onclick = () => setBars(!$("bars").classList.contains("all"));
-}
-$("standNote").textContent = SITE.totalRounds - done.length > 0 ? "Gap to the leader: " + (lead - mine) + " points, with " + (SITE.totalRounds - done.length) + " round(s) remaining." : "Final standings: " + (lead - mine) + " points behind the champion. Two drivers joined for the final round.";
+let showAll = false, curR = SITE.standingsByRound.length - 1;
+const drawBars = () => { const d = SITE.standingsByRound[curR], t = d.totals, mx = t[0], gap = t[0] - t[d.me - 1], lastR = curR === SITE.standingsByRound.length - 1 && SITE.totalRounds - done.length === 0;
+  $("bars").innerHTML = t.map((p, i) => `<div class="bar${i + 1 === d.me ? " me" : ""}${i >= 5 && i + 1 !== d.me ? " extra" : ""}"><span>P${i + 1}</span><i style="width:${(p / mx * 100).toFixed(1)}%"></i><span>${p}</span></div>`).join("");
+  $("bars").classList.toggle("all", showAll); $("barsBtn").hidden = t.length <= 5; $("barsBtn").textContent = showAll ? "Show top 5" : "Show all " + t.length + " drivers";
+  $("standNote").textContent = lastR ? "Final standings: " + gap + " points behind the champion. Two drivers joined for the final round." : "After " + d.round + ": P" + d.me + " with " + t[d.me - 1] + " points, " + gap + " behind the leader. Drivers with points shown.";
+  $("rtabs").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === curR)); };
+$("rtabs").innerHTML = SITE.standingsByRound.map((d, i) => `<button type="button">${esc(d.round)}</button>`).join("");
+$("rtabs").querySelectorAll("button").forEach((b, i) => b.onclick = () => { curR = i; drawBars(); });
+$("barsBtn").onclick = () => { showAll = !showAll; drawBars(); }; drawBars();
 
 if (SITE.about.length) { $("about").hidden = false; $("aboutText").innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join("") + '<div class="tl" style="margin-top:20px">' + SITE.timeline.map(t => `<div><b>${esc(t.year)} · ${esc(t.title)}</b><span>${esc(t.text)}</span></div>`).join("") + "</div>"; }
 const vid = (SITE.video.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
@@ -492,19 +471,16 @@ function openAlb(i) {
   $("albBack").onclick = () => { v.hidden = true; $("albums").hidden = false; $("gallery").scrollIntoView(); };
   v.hidden = false; $("albums").hidden = true; $("gallery").scrollIntoView();
 }
-$("benefits").innerHTML = SITE.benefits.map(b => `<div class="card"><b>${esc(b.title)}</b>${esc(b.text)}</div>`).join("");
 if (SITE.goals && SITE.goals.length) { $("goals").hidden = false; $("goalCards").innerHTML = SITE.goals.map(g => `<div class="card"><b>${esc(g.title)}</b>${esc(g.text)}</div>`).join(""); }
-$("tiers").innerHTML = SITE.tiers.map(x => `<div class="card"><b>${esc(x.name)}</b><small>${esc(x.tag)}</small><ul>${x.items.map(i => "<li>" + esc(i) + "</li>").join("")}</ul></div>`).join("");
-$("invest").innerHTML = SITE.invest.map(x => `<div class="card"><b>${esc(x.title)}</b>${esc(x.text)}</div>`).join("");
-$("future").innerHTML = SITE.future.map(b => `<div class="card"><b>${esc(b.title)}</b>${esc(b.text)}</div>`).join("");
-$("audNote").textContent = SITE.audienceNote;
-$("audience").innerHTML = SITE.audience.filter(a => a.value).map(a => `<div class="card"><b>${esc(a.value)}</b>${esc(a.label)}</div>`).join("");
-$("sponsors").innerHTML = SITE.sponsors.length ? '<div class="grid2">' + SITE.sponsors.map(s => `<div class="card">${esc(s)}</div>`).join("") + "</div>" :
-  `<div class="cta"><b>Become my first partner.</b><br>Currently third in the Speedstar Senior championship and improving round on round. Get in touch to discuss how we can work together.</div>`;
-$("kit").innerHTML = SITE.mediaKit ? `<a class="btn" href="${esc(SITE.mediaKit)}" target="_blank" rel="noopener">Download sponsorship proposal</a>` :
-  `<a class="btn" href="mailto:${esc(SITE.email)}?subject=Sponsorship%20proposal%20request">Request my sponsorship proposal</a>`;
 $("links").innerHTML = `<a class="btn" href="mailto:${esc(SITE.email)}">Email ${esc(SITE.name.split(" ")[0])}</a>` +
   SITE.links.map(l => `<a class="btn alt" href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.label)}${esc(l.label)}</a>`).join("");
+
+// Round detail panel
+const openRound = i => { const r = SITE.rounds[i], ai = albs.findIndex(a => a.round === r.round), st = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  const tags = (r.quali === 1 ? '<span class="badge">Pole</span>' : "") + (r.heatFinish === 1 ? '<span class="badge">Heat win</span>' : "") + (r.finalFinish <= 3 ? '<span class="badge">Podium</span>' : "");
+  $("rd").innerHTML = `<div class="rdcard"><div class="rdhead"><b>${esc(r.round)} · ${esc(r.date)} · ${esc(r.venue)} ${tags}</b><button class="more" id="rdx" type="button" style="margin:0">Close</button></div><div class="stats">${st("P" + r.quali, "Qualifying")}${st("P" + r.heatStart + " → P" + r.heatFinish, "Heat")}${st("P" + r.finalStart + " → P" + r.finalFinish, "Final")}${st(pf(r), "Points")}${r.lap ? st(esc(r.lap), "Fastest lap" + (r.lapNote ? " (" + esc(r.lapNote.toLowerCase()) + ")" : "")) : ""}</div>${ai >= 0 ? `<button class="btn" id="rdalb" type="button">View ${esc(r.round)} photos</button>` : ""}</div>`;
+  $("rd").hidden = false; $("rdx").onclick = () => $("rd").hidden = true; if (ai >= 0) $("rdalb").onclick = () => openAlb(ai); $("rd").scrollIntoView({block:"nearest", behavior:"smooth"}); };
+document.querySelectorAll("#rows .rr").forEach(tr => { tr.onclick = () => openRound(+tr.dataset.r); tr.onkeydown = e => { if (e.key === "Enter") openRound(+tr.dataset.r); }; });
 
 // Lightbox with arrows, keys and swipe
 let imgs = []; const lb = $("lb"), lbi = lb.querySelector("img"); let cur = 0;
