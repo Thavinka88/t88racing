@@ -118,6 +118,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;border-top:1px soli
 <main class="wrap">
   <section class="reveal"><h2 id="statsTitle">Season stats</h2><div class="stats" id="stats"></div></section>
   <section id="about" class="reveal about" hidden><h2>About me</h2><div class="aboutwrap"><img class="aboutimg" src="images/R1/t/06.jpg" alt="Thavinka smiling in the paddock after Round 1" loading="lazy"><div id="aboutText"></div></div></section>
+  <section id="quote" class="reveal" hidden><blockquote class="quote"><p id="quoteText"></p><cite id="quoteBy"></cite></blockquote></section>
   <section id="results" class="reveal"><h2>Round-by-round results</h2><p class="recap" id="recap"></p>
     <div class="scroll"><table><thead><tr><th>Round</th><th>Date</th><th>Venue</th><th>Quali</th><th>Heat</th><th>Final</th><th>Points</th><th>Highlights</th></tr></thead><tbody id="rows"></tbody></table></div>
     <div id="rd" hidden></div>
@@ -162,6 +163,7 @@ const SITE = {
     {title:"Top 5 out of 40 drivers", text:"At a minimum, I aim to finish in the top five of a 40-driver field."},
     {title:"More time on track", text:"More practice at Speedbay to turn pace into consistent results."}
   ],
+  quote: {text:"You’re the reason or proof consistency pays off, no matter the circumstances", name:"Adeeb Gazzali", role:"Coach"},
   albums: [
     {
       "round": "R1",
@@ -401,6 +403,7 @@ $("num").textContent = "P" + SITE.me; $("tagline").textContent = SITE.tagline;
 $("bio").textContent = SITE.bio;
 if (SITE.recap) $("recap").textContent = SITE.recap; else $("recap").hidden = true;
 $("contactNote").textContent = SITE.contactNote || "";
+if (SITE.quote && SITE.quote.text) { $("quote").hidden = false; $("quoteText").textContent = "“" + SITE.quote.text + "”"; $("quoteBy").textContent = "— " + SITE.quote.name + (SITE.quote.role ? ", " + SITE.quote.role : ""); }
 $("statsTitle").textContent = SITE.championship + " · " + SITE.className;
 const last = done[done.length - 1];
 $("foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + (last ? " · Updated after " + last.round + " (" + last.date + ")" : "");
